@@ -37,13 +37,7 @@ export function Footer() {
         <div className="mt-20 grid gap-12 md:grid-cols-4">
           <div className="space-y-4">
             <Logo variant="full" />
-            <p className="max-w-xs text-sm leading-relaxed text-fog">
-              Una compañía de{" "}
-              <a href={site.parent.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-snow underline-offset-4 hover:underline">
-                {site.parent.name}
-              </a>
-              .
-            </p>
+           
           </div>
           <div>
             <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-lime">Navegación</p>

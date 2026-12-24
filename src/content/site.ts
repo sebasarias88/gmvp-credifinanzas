@@ -9,9 +9,9 @@ export const site = {
   url: "https://gmvpcredifinanzas.com",
   description:
     "Asesoría financiera para personas naturales y jurídicas: reportes en CIFIN-TransUnion y DataCrédito-Experian, mejora de puntaje, negociación de cartera en mora y compra de cartera castigada. Bogotá, Colombia.",
-  phone: "+57 318 640 1900",
-  phoneHref: "tel:+573186401900",
-  whatsapp: "573186401900",
+  phone: "+57 318 640 1944",
+  phoneHref: "tel:+573186401944",
+  whatsapp: "573186401944",
   emails: {
     info: "info@gmvpcredifinanzas.com",
     service: "servicioalcliente@gmvpcredifinanzas.com",
