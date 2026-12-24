@@ -80,5 +80,4 @@ Si no están configuradas, el formulario abre WhatsApp con el mensaje prellenado
 - [ ] Logo oficial en SVG/PNG con fondo transparente
 - [ ] Dirección exacta de la oficina (hoy solo “Armenia, Quindío”)
 - [ ] Enlaces reales de redes sociales (el sitio viejo tenía iconos sin enlace)
-- [ ] Condiciones del crédito rotativo (cupo, plazo, requisitos) si quieren mostrarlas
 - [ ] Revisión legal: el sitio evita prometer “borrar reportes”; habla de asesoría según la Ley de Habeas Data

@@ -2,38 +2,37 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Briefcase, CreditCard, LineChart, Umbrella } from "lucide-react";
+import { ArrowUpRight, Briefcase, Handshake, LineChart } from "lucide-react";
 import { services } from "@/content/site";
-import { advisoryMeeting, chartsTablet, laptopWork, tabletReview } from "@/assets/images";
+import { advisoryMeeting, chartsTablet, handshakeContract } from "@/assets/images";
 import { TiltCard } from "@/components/core/TiltCard";
 import { RevealGroup, RevealItem } from "@/components/core/Reveal";
 import { cn } from "@/lib/cn";
 
-const icons = { asesorias: LineChart, "credito-rotativo": CreditCard, "compra-de-cartera": Briefcase, seguros: Umbrella } as const;
-const photos = { asesorias: advisoryMeeting, "credito-rotativo": tabletReview, "compra-de-cartera": chartsTablet, seguros: laptopWork } as const;
-const spans = ["lg:col-span-7", "lg:col-span-5", "lg:col-span-5", "lg:col-span-7"];
-const accents = ["text-lime", "text-cyan", "text-electric-soft", "text-amber"];
+const icons = { asesorias: LineChart, "negociacion-de-cartera": Handshake, "compra-de-cartera": Briefcase } as const;
+const photos = { asesorias: advisoryMeeting, "negociacion-de-cartera": handshakeContract, "compra-de-cartera": chartsTablet } as const;
+const accents = ["text-lime", "text-cyan", "text-electric-soft"];
 
 /** Photo-backed service cards with glass content panels and gradient rims. */
 export function ServicesBento({ detailed = false }: { detailed?: boolean }) {
   return (
-    <RevealGroup className="grid gap-5 lg:grid-cols-12">
+    <RevealGroup className="grid gap-5 lg:grid-cols-3">
       {services.map((s, i) => {
         const Icon = icons[s.slug];
         return (
-          <RevealItem key={s.slug} className={cn("group", spans[i])}>
+          <RevealItem key={s.slug} className="group">
             <TiltCard max={4} className="h-full rounded-[32px]">
               <Link
                 id={s.slug}
                 href={detailed ? `/contacto?servicio=${s.slug}` : `/servicios#${s.slug}`}
                 data-cursor="Ver"
-                className="ring-gradient relative flex h-full min-h-[420px] scroll-mt-32 flex-col justify-end overflow-hidden rounded-[32px] bg-panel"
+                className="ring-gradient relative flex h-full min-h-[420px] lg:min-h-[560px] scroll-mt-32 flex-col justify-end overflow-hidden rounded-[32px] bg-panel"
               >
                 <Image
                   src={photos[s.slug]}
                   alt=""
                   fill
-                  sizes="(min-width:1024px) 58vw, 100vw"
+                  sizes="(min-width:1024px) 33vw, 100vw"
                   className="img-cool object-cover transition-transform duration-[1.4s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110"
                 />
                 <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-void via-void/75 to-void/10" />

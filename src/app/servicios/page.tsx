@@ -9,7 +9,7 @@ import { Reveal } from "@/components/core/Reveal";
 export const metadata: Metadata = {
   title: "Productos y servicios",
   description:
-    "Asesorías financieras para reportados en CIFIN-TransUnion y DataCrédito-Experian, crédito rotativo, compra de cartera y seguros financiados.",
+    "Asesorías financieras para reportados en CIFIN-TransUnion y DataCrédito-Experian, negociación de cartera en mora y compra de cartera castigada.",
   alternates: { canonical: "/servicios" },
 };
 
@@ -20,7 +20,7 @@ export default function ServicesPage() {
         image={tabletReview}
         label="Productos y servicios"
         lines={["Asesorías para personas", { text: "naturales y jurídicas.", className: "text-electric-gradient" }]}
-        intro="Reportes en CIFIN (TransUnion) y DataCrédito (Experian), mejora de puntaje, crédito rotativo, compra de cartera y seguros."
+        intro="Reportes en CIFIN (TransUnion) y DataCrédito (Experian), mejora de puntaje, negociación de cartera en mora y compra de cartera castigada."
       />
       <section className="mx-auto max-w-[1360px] px-6 py-24 md:px-10 md:py-32">
         <ServicesBento detailed />
@@ -28,7 +28,7 @@ export default function ServicesPage() {
       <section className="border-y border-white/[0.07]">
         <div className="mx-auto max-w-[1360px] px-6 py-28 md:px-10 md:py-36">
           <Eyebrow>Cómo trabajamos</Eyebrow>
-          <SectionTitle className="mb-16" lines={["Del reporte", { text: "al crédito.", className: "text-electric-gradient" }]} />
+          <SectionTitle className="mb-16" lines={["Del reporte", { text: "al buen historial.", className: "text-electric-gradient" }]} />
           <Steps />
         </div>
       </section>

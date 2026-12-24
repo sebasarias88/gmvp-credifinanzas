@@ -10,7 +10,7 @@ import { Magnetic } from "@/components/core/Magnetic";
 import { Marquee } from "@/components/core/Marquee";
 import { ScoreDevice } from "../ScoreDevice";
 
-const ticker = ["Asesoría financiera", "Crédito rotativo", "Compra de cartera", "Seguros de vida", "Seguro de deudores", "SOAT", "Mejora tu puntaje", "Habeas Data"];
+const ticker = ["Asesoría financiera", "Mejora tu puntaje", "Habeas Data", "Negociación de cartera en mora", "Compra de cartera castigada"];
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);

@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, animate, motion, useInView, useMotionValue, useMotionValueEvent, useTransform } from "motion/react";
-import { BadgeCheck, CreditCard, FileCheck2, RotateCcw, TrendingUp } from "lucide-react";
+import { BadgeCheck, FileCheck2, RotateCcw, TrendingUp } from "lucide-react";
 import { TiltCard } from "@/components/core/TiltCard";
 import { cn } from "@/lib/cn";
 
@@ -69,7 +69,6 @@ function buildPath(values: number[]) {
 const toasts = [
   { at: 0.18, icon: FileCheck2, title: "Reporte revisado", text: "CIFIN y DataCrédito analizados", side: "left" as const },
   { at: 0.55, icon: BadgeCheck, title: "Acuerdo de pago al día", text: "Tu hábito de pago mejora", side: "right" as const },
-  { at: 0.9, icon: CreditCard, title: "Cupo rotativo disponible", text: "Vuelves al sistema financiero", side: "left" as const },
 ];
 
 /**

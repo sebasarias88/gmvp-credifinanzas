@@ -14,7 +14,7 @@ export function CreditQuiz() {
   const [answers, setAnswers] = useState<number[]>([]);
   const done = step >= quiz.length;
 
-  const scores: Record<Key, number> = { asesoria: 0, rotativo: 0, cartera: 0 };
+  const scores: Record<Key, number> = { asesoria: 0, negociacion: 0, cartera: 0 };
   answers.forEach((a, i) => {
     const s = quiz[i].options[a].score as Partial<Record<Key, number>>;
     (Object.keys(s) as Key[]).forEach((k) => (scores[k] += s[k] ?? 0));
