@@ -10,7 +10,7 @@ import { Reveal } from "@/components/core/Reveal";
 import { Counter } from "@/components/core/Counter";
 import { ParallaxImage } from "@/components/core/ParallaxImage";
 import { officeMeeting, tabletReview } from "@/assets/images";
-import { about, welcome } from "@/content/site";
+import { about, services, welcome } from "@/content/site";
 
 export default function HomePage() {
   const since = new Date().getFullYear() - 2015;
@@ -46,7 +46,7 @@ export default function HomePage() {
         <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <Eyebrow>Productos y servicios</Eyebrow>
-            <SectionTitle lines={["Soluciones para cada", { text: "etapa de tu crédito.", className: "text-electric-gradient" }]} />
+            <SectionTitle lines={["Soluciones para cada", { text: "etapa de tu historial.", className: "text-electric-gradient" }]} />
           </div>
           <Reveal>
             <Link href="/servicios" className="group inline-flex items-center gap-2 font-medium text-lime">
@@ -76,7 +76,7 @@ export default function HomePage() {
             <Reveal className="mt-10 grid grid-cols-2 gap-4">
               <div className="rounded-3xl border border-white/[0.07] bg-panel p-6">
                 <Users className="h-5 w-5 text-cyan" />
-                <Counter to={4} className="mt-4 block font-display text-4xl font-semibold text-snow" />
+                <Counter to={services.length} className="mt-4 block font-display text-4xl font-semibold text-snow" />
                 <p className="mt-1 text-sm text-fog">líneas de servicio</p>
               </div>
               <div className="rounded-3xl border border-white/[0.07] bg-panel p-6">

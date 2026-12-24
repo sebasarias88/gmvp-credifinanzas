@@ -8,7 +8,7 @@ export const site = {
   legalName: "GMVP Credifinanzas S.A.S.",
   url: "https://gmvpcredifinanzas.com",
   description:
-    "Asesoría financiera para personas naturales y jurídicas: reportes en CIFIN-TransUnion y DataCrédito-Experian, mejora de puntaje, crédito rotativo, compra de cartera y seguros. Bogotá, Colombia.",
+    "Asesoría financiera para personas naturales y jurídicas: reportes en CIFIN-TransUnion y DataCrédito-Experian, mejora de puntaje, negociación de cartera en mora y compra de cartera castigada. Bogotá, Colombia.",
   phone: "+57 318 640 1900",
   phoneHref: "tel:+573186401900",
   whatsapp: "573186401900",
@@ -38,7 +38,7 @@ export const hero = {
 
 export const welcome = {
   title: ["Atendemos a", "nivel nacional."],
-  text: "Aquí encuentras todos nuestros servicios. Todos están garantizados de acuerdo con el reporte de cada persona: trabajamos para solucionar lo que te afecta en servicios financieros, en la banca tradicional o en nuestros diferentes tipos de crédito.",
+  text: "Aquí encuentras todos nuestros servicios. Trabajamos de acuerdo con el reporte de cada persona para solucionar lo que te afecta en los servicios financieros o en la banca tradicional.",
   didYouKnow:
     "Puedes salir de las centrales de riesgo CIFIN-TransUnion y DataCrédito-Experian. Es cuestión de gestión, tiempo y dinero, y te permite volver a tener un buen historial de crédito, atractivo para el sector financiero, cooperativo, real y de telecomunicaciones.",
   sectors: ["Financiero", "Cooperativo", "Real", "Telecomunicaciones"],
@@ -100,32 +100,25 @@ export const services = [
     bullets: ["Diagnóstico de tu reporte", "Plan para mejorar tu puntaje", "Acompañamiento legal en Habeas Data"],
   },
   {
-    slug: "credito-rotativo",
-    title: "Crédito rotativo",
-    kicker: "Tu primer cupo o un nuevo comienzo",
-    text: "Un cupo rotativo para personas que están iniciando su vida crediticia en el sistema financiero, o que quieren volver a tener un buen historial después de perderlo por malos reportes.",
-    bullets: ["Inicia tu vida crediticia", "Reconstruye tu historial", "Cupo que se renueva al pagar"],
+    slug: "negociacion-de-cartera",
+    title: "Negociación de cartera en mora",
+    kicker: "Para personas con deudas en mora",
+    text: "Te acompañamos a negociar tus obligaciones en mora con las entidades acreedoras, para buscar un acuerdo de pago acorde con tu capacidad y avanzar hacia tu paz y salvo.",
+    bullets: ["Revisión de tus obligaciones", "Negociación con tus acreedores", "Acuerdo de pago a tu medida"],
   },
   {
     slug: "compra-de-cartera",
-    title: "Compra de cartera",
+    title: "Compra de cartera castigada",
     kicker: "Para entidades",
-    text: "Compramos carteras de entidades del sector financiero, cooperativo, real y de telecomunicaciones, analizadas por nuestro departamento de riesgos crediticios para determinar su viabilidad y posterior saneamiento.",
+    text: "Compramos cartera castigada de entidades del sector financiero, cooperativo, real y de telecomunicaciones, analizada por nuestro departamento de riesgos crediticios para determinar su viabilidad y posterior saneamiento.",
     bullets: ["Sector financiero y cooperativo", "Sector real", "Telecomunicaciones"],
-  },
-  {
-    slug: "seguros",
-    title: "Seguros",
-    kicker: "Protección financiada",
-    text: "Financiamos seguros para personas naturales: vida, deudores y SOAT.",
-    bullets: ["Seguro de vida", "Seguro de deudores", "SOAT"],
   },
 ] as const;
 
 export const steps = [
   { title: "Diagnóstico", text: "Revisamos cómo estás reportado en las centrales de riesgo y entendemos tu historia." },
   { title: "Plan de mejora", text: "Asesores financieros y abogados diseñan contigo la ruta para mejorar tu puntaje." },
-  { title: "Vuelves al sistema", text: "Accedes a tu crédito rotativo y construyes un historial sano, paso a paso." },
+  { title: "Vuelves al sistema", text: "Construyes un historial sano y recuperas opciones en el sistema financiero, paso a paso." },
 ];
 
 export const policies = {
@@ -138,7 +131,7 @@ export const policies = {
   ],
   data: "Nuestra política de manejo de datos personales se rige por lo establecido en la Ley 1581 de 2012.",
   risk:
-    "Gestionamos el riesgo para minimizar los riesgos en la colocación del crédito y facilitar la financiación a quien la requiere, de acuerdo con nuestros niveles de política de colocación.",
+    "Analizamos el riesgo de cada caso y de cada cartera que adquirimos para determinar su viabilidad, de acuerdo con nuestras políticas internas.",
 };
 
 export const education = [
@@ -148,9 +141,9 @@ export const education = [
     tag: "Hábitos",
   },
   {
-    title: "No uses todo tu cupo",
-    text: "Mantener una parte de tu cupo disponible muestra que manejas el crédito con responsabilidad.",
-    tag: "Crédito",
+    title: "Guarda tus paz y salvos",
+    text: "Cuando termines de pagar una deuda, pide el paz y salvo y consérvalo: es tu soporte si tu reporte aparece desactualizado.",
+    tag: "Soportes",
   },
   {
     title: "Revisa tu reporte con frecuencia",
@@ -178,19 +171,19 @@ export const quiz = [
   {
     q: "¿Cómo describirías tu situación hoy?",
     options: [
-      { label: "Nunca he tenido un crédito", score: { rotativo: 2 } },
+      { label: "Nunca he tenido un crédito", score: { asesoria: 2 } },
       { label: "Estoy reportado(a) negativamente", score: { asesoria: 2 } },
-      { label: "Ya pagué, pero sigo sin acceso a crédito", score: { asesoria: 1, rotativo: 1 } },
-      { label: "Represento a una entidad con cartera", score: { cartera: 3 } },
+      { label: "Tengo deudas en mora", score: { negociacion: 3 } },
+      { label: "Represento a una entidad con cartera castigada", score: { cartera: 3 } },
     ],
   },
   {
     q: "¿Qué quieres lograr primero?",
     options: [
       { label: "Entender mi reporte", score: { asesoria: 2 } },
-      { label: "Obtener mi primer cupo", score: { rotativo: 2 } },
-      { label: "Mejorar mi puntaje", score: { asesoria: 1, rotativo: 1 } },
-      { label: "Sanear o vender cartera", score: { cartera: 2 } },
+      { label: "Mejorar mi puntaje", score: { asesoria: 2 } },
+      { label: "Negociar mis deudas en mora", score: { negociacion: 3 } },
+      { label: "Vender cartera castigada", score: { cartera: 3 } },
     ],
   },
   {
@@ -208,15 +201,15 @@ export const quizResults = {
     title: "Te recomendamos una Asesoría financiera",
     text: "Empecemos por un diagnóstico de tu reporte en CIFIN-TransUnion y DataCrédito-Experian y una ruta clara para mejorar tu puntaje.",
   },
-  rotativo: {
-    title: "El Crédito rotativo es para ti",
-    text: "Un cupo pensado para iniciar o reconstruir tu vida crediticia, con el acompañamiento de nuestros asesores.",
+  negociacion: {
+    title: "Te recomendamos la Negociación de cartera en mora",
+    text: "Revisemos tus obligaciones en mora y busquemos con tus acreedores un acuerdo de pago acorde con tu capacidad.",
   },
   cartera: {
-    title: "Hablemos de Compra de cartera",
+    title: "Hablemos de Compra de cartera castigada",
     text: "Nuestro departamento de riesgos crediticios analizará la viabilidad de tu cartera y su saneamiento.",
   },
 } as const;
 
 export const disclaimer =
-  "GMVP Credifinanzas S.A.S. presta servicios de asesoría y financiación. Garantizamos la eliminación de tus reportes negativos con el acompañamiento de nuestros asesores financieros y abogados, conforme a la ley. Todo crédito está sujeto a estudio y aprobación.";
+  "GMVP Credifinanzas S.A.S. presta servicios de asesoría financiera, negociación de cartera en mora y compra de cartera castigada, con el acompañamiento de asesores financieros y abogados, conforme a la ley.";

@@ -13,7 +13,7 @@ import { Footer } from "@/components/layout/Footer";
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | Asesoría financiera y crédito rotativo`,
+    default: `${site.name} | Asesoría financiera y mejora de puntaje`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -21,8 +21,8 @@ export const metadata: Metadata = {
     "reportado en Datacrédito",
     "CIFIN TransUnion",
     "mejorar puntaje crediticio",
-    "crédito rotativo",
-    "compra de cartera",
+    "negociación de cartera en mora",
+    "compra de cartera castigada",
     "asesoría financiera Bogotá",
     "Habeas Data",
   ],

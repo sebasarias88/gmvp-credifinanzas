@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, animate, motion, useInView, useMotionValue, useMotionValueEvent, useTransform } from "motion/react";
-import { BadgeCheck, CreditCard, FileCheck2, RotateCcw, TrendingUp } from "lucide-react";
+import { BadgeCheck, FileCheck2, RotateCcw, TrendingUp } from "lucide-react";
 import { TiltCard } from "@/components/core/TiltCard";
 import { cn } from "@/lib/cn";
 
