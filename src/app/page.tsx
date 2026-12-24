@@ -1,127 +1,124 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Lightbulb, Scale, Users } from "lucide-react";
-import { Hero } from "@/components/sections/home/Hero";
-import { ReportStory } from "@/components/sections/home/ReportStory";
-import { ServicesBento } from "@/components/sections/ServicesBento";
+import { ArrowRight, Check } from "lucide-react";
 import { CreditQuiz } from "@/components/sections/CreditQuiz";
-import { Steps, Eyebrow, SectionTitle, EducationCards } from "@/components/sections/Blocks";
-import { Reveal } from "@/components/core/Reveal";
-import { Counter } from "@/components/core/Counter";
-import { ParallaxImage } from "@/components/core/ParallaxImage";
-import { officeMeeting, tabletReview } from "@/assets/images";
-import { about, services, welcome } from "@/content/site";
+import { Dial } from "@/components/sections/Dial";
+import { EducationCards } from "@/components/sections/EducationCards";
+import { ReportCard } from "@/components/sections/ReportCard";
+import { ScoreChart } from "@/components/sections/ScoreChart";
+import { ServiceColumns } from "@/components/sections/Services";
+import { Steps } from "@/components/sections/Steps";
+import { Ticker } from "@/components/sections/Ticker";
+import { advisoryMeeting, officeMeeting } from "@/assets/images";
+import { about, hero, services, story, welcome } from "@/content/site";
+import { order } from "@/lib/style";
+import { whatsappLink } from "@/lib/whatsapp";
+
+const more = "group inline-flex items-center gap-2 py-2 font-bold text-red underline-offset-4 hover:underline";
 
 export default function HomePage() {
-  const since = new Date().getFullYear() - 2015;
+  const facts = [
+    { value: `${new Date().getFullYear() - story.year}+`, label: "años asesorando" },
+    { value: services.length, label: "líneas de servicio" },
+    { value: 1266, label: "Ley de Habeas Data" },
+  ];
+
   return (
     <>
-      <Hero />
-      <ReportStory />
-
-      {/* Welcome: national coverage + "did you know" */}
-      <section className="mx-auto grid max-w-[1360px] items-center gap-12 px-6 pt-28 md:px-10 md:pt-36 lg:grid-cols-[1.1fr_1fr]">
+      <section className="shell grid items-center gap-9 pb-10 pt-9 md:pt-14 lg:grid-cols-[1.15fr_1fr] lg:gap-12 lg:pb-14">
         <div>
-          <Eyebrow>Bienvenido a GMVP Credifinanzas</Eyebrow>
-          <SectionTitle lines={[welcome.title[0], { text: welcome.title[1], className: "text-electric-gradient" }]} />
-          <Reveal>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-fog">{welcome.text}</p>
-          </Reveal>
-        </div>
-        <Reveal delay={0.1} className="glass ring-gradient relative overflow-hidden rounded-[32px] p-7 md:p-10">
-          <div aria-hidden className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-lime opacity-10 blur-3xl" />
-          <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-lime">
-            <Lightbulb className="h-4 w-4" /> ¿Sabías que…?
-          </span>
-          <p className="relative mt-5 text-xl leading-snug text-snow md:text-2xl">{welcome.didYouKnow}</p>
-          <ul className="relative mt-7 flex flex-wrap gap-2">
-            {welcome.sectors.map((s) => (
-              <li key={s} className="rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-sm text-fog">Sector {s.toLowerCase()}</li>
+          <h1 className="title-xl rise">
+            <span className="block text-balance">{hero.title.join(" ")}</span>
+            <span className="block text-balance">{hero.accent}</span>
+          </h1>
+          <p className="rise mt-6 max-w-lg text-lg leading-relaxed text-muted lg:text-xl" style={order(1)}>{hero.intro}</p>
+          <div className="rise mt-8 flex flex-col gap-3 sm:flex-row" style={order(2)}>
+            <a href="#diagnostico" className="btn btn-red">Haz tu diagnóstico</a>
+            <a href={whatsappLink("Hola, quiero hablar con un asesor.")} target="_blank" rel="noopener noreferrer" className="btn btn-line">Hablar con un asesor</a>
+          </div>
+          <ul className="rise mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[0.95rem] font-semibold" style={order(3)}>
+            {["CIFIN-TransUnion", "DataCrédito-Experian", "Ley de Habeas Data"].map((t) => (
+              <li key={t} className="flex items-center gap-2"><Check className="h-4 w-4 text-red" strokeWidth={3.5} aria-hidden /> {t}</li>
             ))}
           </ul>
-        </Reveal>
-      </section>
-
-      <section className="mx-auto max-w-[1360px] px-6 py-28 md:px-10 md:py-36">
-        <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div>
-            <Eyebrow>Productos y servicios</Eyebrow>
-            <SectionTitle lines={["Soluciones para cada", { text: "etapa de tu historial.", className: "text-electric-gradient" }]} />
-          </div>
-          <Reveal>
-            <Link href="/servicios" className="group inline-flex items-center gap-2 font-medium text-lime">
-              Ver todos los servicios <ArrowUpRight className="h-5 w-5 transition-transform group-hover:rotate-45" />
-            </Link>
-          </Reveal>
         </div>
-        <ServicesBento />
+        <Dial image={advisoryMeeting} alt="Asesor revisando un caso con una clienta" position="38% 50%" sizes="(min-width:1024px) 400px, 260px" priority className="w-full max-w-[330px] justify-self-center lg:max-w-[510px] lg:justify-self-end" />
       </section>
 
-      {/* Team + numbers */}
-      <section className="relative">
-        <div className="mx-auto grid max-w-[1360px] items-center gap-12 px-6 md:px-10 lg:grid-cols-2">
-          <div className="relative">
-            <ParallaxImage src={officeMeeting} alt="Equipo de asesores de Credifinanzas en reunión" className="ring-gradient aspect-[5/4] rounded-[32px]" imageClassName="img-cool" sizes="(min-width:1024px) 50vw, 100vw" />
-            <div className="glass animate-float absolute -bottom-8 right-6 rounded-3xl p-5 md:right-10">
-              <Counter to={since} suffix="+" className="font-display text-5xl font-semibold text-lime" />
-              <p className="mt-1 text-sm text-fog">años asesorando</p>
-            </div>
+      <div className="shell pb-14 md:pb-20">
+        <CreditQuiz />
+      </div>
+
+      <Ticker />
+
+      <section className="shell section">
+        <div className="mb-10 flex flex-col gap-x-10 gap-y-3 md:mb-14 lg:flex-row lg:items-end lg:justify-between">
+          <h2 className="title-lg">Soluciones para cada etapa de tu historial</h2>
+          <Link href="/servicios" className={more}>Ver todos los servicios <ArrowRight className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden /></Link>
+        </div>
+        <ServiceColumns />
+      </section>
+
+      <section className="bg-mist">
+        <div className="shell section">
+          <div className="grid gap-x-16 gap-y-5 lg:grid-cols-[1.1fr_1fr] lg:items-end">
+            <h2 className="title-lg">{story.title}</h2>
+            <p className="text-lg leading-relaxed text-muted">{story.text}</p>
           </div>
-          <div>
-            <Eyebrow>Actitud de equipo</Eyebrow>
-            <SectionTitle lines={["Asesores financieros", { text: "y abogados de tu lado.", className: "text-electric-gradient" }]} />
-            <Reveal>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-fog">{about.values[0].text}</p>
-            </Reveal>
-            <Reveal className="mt-10 grid grid-cols-2 gap-4">
-              <div className="rounded-3xl border border-white/[0.07] bg-panel p-6">
-                <Users className="h-5 w-5 text-cyan" />
-                <Counter to={services.length} className="mt-4 block font-display text-4xl font-semibold text-snow" />
-                <p className="mt-1 text-sm text-fog">líneas de servicio</p>
-              </div>
-              <div className="rounded-3xl border border-white/[0.07] bg-panel p-6">
-                <Scale className="h-5 w-5 text-lime" />
-                <p className="mt-4 font-display text-4xl font-semibold text-snow">1266</p>
-                <p className="mt-1 text-sm text-fog">Ley de Habeas Data</p>
-              </div>
-            </Reveal>
+          <div className="mt-10 grid gap-5 md:mt-14 lg:grid-cols-[1.15fr_1fr]">
+            <ReportCard />
+            <ScoreChart />
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1360px] px-6 py-28 md:px-10 md:py-36">
-        <div className="mb-16 max-w-3xl">
-          <Eyebrow>Cómo funciona</Eyebrow>
-          <SectionTitle lines={["Tres pasos para", { text: "volver al sistema.", className: "text-electric-gradient" }]} />
-        </div>
+      <section className="shell section">
+        <h2 className="title-lg mb-10 md:mb-14">Tres pasos para volver al sistema</h2>
         <Steps />
       </section>
 
-      <section id="diagnostico" className="relative scroll-mt-24 overflow-hidden">
-        <Image src={tabletReview} alt="" fill sizes="100vw" className="img-cool object-cover opacity-30" />
-        <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-void via-void/80 to-void" />
-        <div className="relative mx-auto max-w-[1360px] px-6 py-28 md:px-10 md:py-36">
-          <div className="mb-12 max-w-3xl">
-            <Eyebrow>Autodiagnóstico</Eyebrow>
-            <SectionTitle lines={["¿Cuál es tu", { text: "siguiente paso?", className: "text-electric-gradient" }]} />
+      <section className="shell pb-18 md:pb-28">
+        <div className="grid gap-8 rounded-[20px] border-2 border-red p-6 sm:p-10 lg:grid-cols-[1fr_1.35fr] lg:gap-16 lg:p-14">
+          <div>
+            <h2 className="title-lg">{welcome.title.join(" ")}</h2>
+            <p className="mt-5 text-lg leading-relaxed text-muted">{welcome.text}</p>
           </div>
-          <Reveal>
-            <CreditQuiz />
-          </Reveal>
+          <div className="border-line max-lg:border-t max-lg:pt-8 lg:border-l lg:pl-16">
+            <h3 className="title-md text-red">¿Sabías que…?</h3>
+            <p className="mt-3 text-xl font-semibold leading-snug tracking-[-0.015em] md:text-2xl">{welcome.didYouKnow}</p>
+            <ul className="mt-6 flex flex-wrap gap-2">
+              {welcome.sectors.map((s) => (
+                <li key={s} className="rounded-lg bg-mist px-3.5 py-2 font-semibold">Sector {s.toLowerCase()}</li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1360px] px-6 py-28 md:px-10 md:py-36">
-        <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div>
-            <Eyebrow>Educación financiera</Eyebrow>
-            <SectionTitle lines={["Cuida tu historial", { text: "como un experto.", className: "text-electric-gradient" }]} />
+      <section className="bg-mist">
+        <div className="shell section grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
+          <div data-reveal="up" className="relative aspect-[4/3] overflow-hidden rounded-[14px] lg:aspect-[6/5]">
+            <Image src={officeMeeting} alt="Equipo de asesores en reunión" fill sizes="(min-width:1240px) 550px, (min-width:1024px) 46vw, 92vw" className="object-cover" />
           </div>
-          <Reveal>
-            <Link href="/educacion" className="group inline-flex items-center gap-2 font-medium text-lime">
-              Ver todos los consejos <ArrowUpRight className="h-5 w-5 transition-transform group-hover:rotate-45" />
-            </Link>
-          </Reveal>
+          <div>
+            <h2 className="title-lg">Asesores financieros y abogados de tu lado</h2>
+            <p className="mt-5 text-lg leading-relaxed text-muted">{about.values[0].text}</p>
+            <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-[#d9cccb] pt-6">
+              {facts.map((f) => (
+                <div key={f.label} className="flex flex-col-reverse justify-end">
+                  <dt className="mt-1.5 text-[0.95rem] leading-snug text-muted">{f.label}</dt>
+                  <dd className="text-[2.1rem] font-extrabold leading-none tracking-[-0.04em] text-red md:text-5xl">{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section className="shell section">
+        <div className="mb-10 flex flex-col gap-x-10 gap-y-3 md:mb-14 lg:flex-row lg:items-end lg:justify-between">
+          <h2 className="title-lg">Cuida tu historial como un experto</h2>
+          <Link href="/educacion" className={more}>Ver todos los consejos <ArrowRight className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden /></Link>
         </div>
         <EducationCards limit={3} />
       </section>

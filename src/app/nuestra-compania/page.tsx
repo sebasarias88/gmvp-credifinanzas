@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { about, story } from "@/content/site";
 import { advisoryMeeting, handshakeContract } from "@/assets/images";
 import { PageHero } from "@/components/sections/PageHero";
-import { Eyebrow, SectionTitle, ValuesGrid } from "@/components/sections/Blocks";
-import { Reveal } from "@/components/core/Reveal";
-import { ScrubText } from "@/components/core/ScrubText";
-import { ParallaxImage } from "@/components/core/ParallaxImage";
+import { ValuesGrid } from "@/components/sections/ValuesGrid";
 
 export const metadata: Metadata = {
   title: "Nuestra compañía",
@@ -16,39 +14,38 @@ export const metadata: Metadata = {
 export default function CompanyPage() {
   return (
     <>
-      <PageHero image={advisoryMeeting} label="Nuestra compañía" lines={["Asesoría financiera", { text: "con calidez humana.", className: "text-electric-gradient" }]} intro={story.text} />
+      <PageHero image={advisoryMeeting} position="38% 50%" title={["Asesoría financiera con calidez humana."]} intro={story.text} />
 
-      <section className="mx-auto max-w-[1360px] px-6 py-28 md:px-10 md:py-36">
-        <Eyebrow>Quiénes somos</Eyebrow>
-        <div className="space-y-10">
-          {about.who.map((p) => (
-            <ScrubText key={p.slice(0, 20)} text={p} className="max-w-5xl text-2xl font-medium leading-snug tracking-[-0.03em] text-snow md:text-4xl" />
-          ))}
+      <section className="bg-mist">
+        <div className="shell section grid gap-x-16 gap-y-6 lg:grid-cols-[1fr_2fr]">
+          <h2 className="title-lg">Quiénes somos</h2>
+          <div className="space-y-6">
+            {about.who.map((p) => (
+              <p key={p} className="text-[1.45rem] font-semibold leading-snug tracking-[-0.02em] md:text-[2.1rem]">{p}</p>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1360px] px-6 pb-28 md:px-10 md:pb-36">
-        <div className="grid gap-5 lg:grid-cols-[1fr_1fr_1.1fr]">
-          <Reveal className="glass ring-gradient rounded-[32px] p-10">
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-lime">Misión</p>
-              <p className="mt-8 text-2xl font-medium leading-snug tracking-tight text-snow">{about.mission}</p>
-          </Reveal>
-          <Reveal delay={0.1} className="rounded-[32px] bg-lime p-10 text-void">
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-void/60">Visión</p>
-              <p className="mt-8 text-2xl font-semibold leading-snug tracking-tight">{about.vision}</p>
-          </Reveal>
-          <ParallaxImage src={handshakeContract} alt="Firma de un acuerdo financiero" className="ring-gradient min-h-[320px] rounded-[32px]" imageClassName="img-cool" sizes="(min-width:1024px) 33vw, 100vw" />
+      <section className="shell section grid gap-5 lg:grid-cols-3">
+        <div data-reveal="up" className="bg-brand rounded-[20px] p-7 text-white sm:p-10">
+          <h2 className="title-md">Misión</h2>
+          <p className="mt-5 text-xl leading-relaxed">{about.mission}</p>
+        </div>
+        <div data-reveal="up" className="rounded-[20px] border-2 border-red p-7 sm:p-10">
+          <h2 className="title-md">Visión</h2>
+          <p className="mt-5 text-xl leading-relaxed text-muted">{about.vision}</p>
+        </div>
+        <div data-reveal="up" className="relative aspect-[4/3] overflow-hidden rounded-[20px] lg:aspect-auto">
+          <Image src={handshakeContract} alt="Firma de un acuerdo financiero" fill sizes="(min-width:1024px) 380px, 92vw" className="object-cover" />
         </div>
       </section>
 
-      <section className="border-t border-white/[0.07]">
-        <div className="mx-auto max-w-[1360px] px-6 py-28 md:px-10 md:py-36">
-          <div className="mb-14 grid gap-6 lg:grid-cols-2 lg:items-end">
-            <div>
-              <Eyebrow>Nuestros principios</Eyebrow>
-              <SectionTitle lines={["Valores que", { text: "nos mueven.", className: "text-electric-gradient" }]} />
-            </div>
-            <Reveal><p className="text-lg text-fog">{about.valuesIntro}</p></Reveal>
+      <section className="border-t border-line">
+        <div className="shell section">
+          <div className="mb-12 grid gap-x-16 gap-y-4 md:mb-16 lg:grid-cols-2 lg:items-end">
+            <h2 className="title-lg">Valores que nos mueven</h2>
+            <p className="text-lg leading-relaxed text-muted">{about.valuesIntro}</p>
           </div>
           <ValuesGrid />
         </div>

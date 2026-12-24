@@ -3,18 +3,16 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
 import { ArrowUpRight } from "lucide-react";
-import { Logo } from "./Logo";
 import { site } from "@/content/site";
 import { cn } from "@/lib/cn";
-import { Magnetic } from "@/components/core/Magnetic";
+import { whatsappLink } from "@/lib/whatsapp";
+import { Logo } from "./Logo";
 
 export function Header() {
   const pathname = usePathname();
-  const { scrollY } = useScroll();
-  const [hidden, setHidden] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
   const [lastPath, setLastPath] = useState(pathname);
@@ -23,97 +21,91 @@ export function Header() {
     setOpen(false);
   }
 
-  useMotionValueEvent(scrollY, "change", (y) => {
-    const prev = scrollY.getPrevious() ?? 0;
-    setScrolled(y > 40);
-    setHidden(y > prev && y > 400 && !open);
-  });
-
   useEffect(() => {
-    document.documentElement.style.overflow = open ? "hidden" : "";
-    if (open) window.__lenis?.stop();
-    else window.__lenis?.start();
+    if (!open) return;
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const close = () => setOpen(false);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
+    document.documentElement.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    desktop.addEventListener("change", close);
+    return () => {
+      document.documentElement.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+      desktop.removeEventListener("change", close);
+    };
   }, [open]);
 
   return (
     <>
-      <motion.header
-        animate={{ y: hidden ? "-120%" : "0%" }}
-        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        className="fixed inset-x-0 top-0 z-[70] px-4 pt-4 md:px-8"
-      >
-        <div
-          className={cn(
-            "mx-auto flex max-w-[1320px] items-center justify-between rounded-full py-2.5 pl-4 pr-2.5 transition-all duration-500 md:pl-5",
-            scrolled || open ? "glass shadow-[0_20px_60px_-20px_rgba(0,0,0,0.8)]" : "border border-transparent",
-          )}
-        >
-          <Link href="/" aria-label="GMVP Credifinanzas — inicio">
+      <header className="sticky top-0 z-[70] border-b border-line bg-white">
+        <div className="shell flex items-center justify-between gap-6 py-3">
+          <Link href="/" aria-label="GMVP Credifinanzas, inicio">
             <Logo />
           </Link>
 
-          <nav aria-label="Principal" className="hidden items-center gap-1 lg:flex">
+          <nav aria-label="Principal" className="hidden items-center gap-7 lg:flex">
             {site.nav.map((item) => {
               const active = pathname === item.href;
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={cn("relative rounded-full px-4 py-2 text-sm font-medium transition-colors", active ? "text-snow" : "text-fog hover:text-snow")}
+                  aria-current={active ? "page" : undefined}
+                  className={cn("border-b-2 py-2 font-semibold transition-colors", active ? "border-red text-red" : "border-transparent hover:text-red")}
                 >
-                  {active && <motion.span layoutId="nav-pill" className="absolute inset-0 -z-10 rounded-full bg-white/[0.08]" />}
                   {item.label}
                 </Link>
               );
             })}
           </nav>
 
-          <div className="flex items-center gap-2">
-            <Magnetic className="hidden md:inline-flex">
-              <Link href="/contacto" className="group inline-flex items-center gap-2 rounded-full bg-lime px-5 py-2.5 text-sm font-semibold text-void transition-transform hover:scale-[1.03]">
-                Revisar mi caso
-                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:rotate-45" />
-              </Link>
-            </Magnetic>
+          <div className="flex items-center gap-3">
+            <Link href="/contacto" className="btn btn-red max-sm:hidden">
+              Revisar mi caso
+            </Link>
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Cerrar menú" : "Abrir menú"}
-              className="relative grid h-11 w-11 place-items-center rounded-full border border-white/15 lg:hidden"
+              className="relative grid h-12 w-12 place-items-center rounded-[10px] border-[1.5px] border-line lg:hidden"
             >
-              <span className={cn("absolute h-0.5 w-5 rounded bg-snow transition-transform duration-500", open ? "rotate-45" : "-translate-y-1")} />
-              <span className={cn("absolute h-0.5 w-5 rounded bg-snow transition-transform duration-500", open ? "-rotate-45" : "translate-y-1")} />
+              <span className={cn("absolute h-0.5 w-5 rounded bg-ink transition-transform duration-300", open ? "rotate-45" : "-translate-y-1")} />
+              <span className={cn("absolute h-0.5 w-5 rounded bg-ink transition-transform duration-300", open ? "-rotate-45" : "translate-y-1")} />
             </button>
           </div>
         </div>
-      </motion.header>
+      </header>
 
       <AnimatePresence>
         {open && (
-          <motion.div
+          <m.div
             id="mobile-menu"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.4 }}
-            className="fixed inset-0 z-[65] flex flex-col justify-between bg-void/95 px-6 pb-10 pt-32 backdrop-blur-xl"
+            initial={{ opacity: 0, y: -16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -16 }}
+            transition={{ duration: 0.25, ease: "easeOut" }}
+            className="fixed inset-0 z-[65] flex flex-col justify-between gap-8 overflow-y-auto bg-white px-5 pb-8 pt-28 sm:px-8 lg:hidden"
           >
-            <nav aria-label="Móvil" className="flex flex-col">
-              {[{ href: "/", label: "Inicio" }, ...site.nav].map((item, i) => (
-                <motion.div key={item.href} initial={{ opacity: 0, x: -24 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.06 + i * 0.05, duration: 0.5 }}>
-                  <Link href={item.href} className="flex items-center justify-between border-b border-white/10 py-5 text-3xl font-semibold tracking-tight text-snow">
-                    {item.label}
-                    <ArrowUpRight className="h-6 w-6 text-lime" />
-                  </Link>
-                </motion.div>
+            <nav aria-label="Móvil">
+              {[{ href: "/", label: "Inicio" }, ...site.nav].map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className={cn("flex items-center justify-between border-b border-line py-4 text-[1.65rem] font-bold tracking-[-0.025em]", pathname === item.href && "text-red")}
+                >
+                  {item.label}
+                  <ArrowUpRight className="h-6 w-6 text-red" aria-hidden />
+                </Link>
               ))}
             </nav>
-            <a href={`https://wa.me/${site.whatsapp}`} className="rounded-full bg-lime px-6 py-5 text-center font-semibold text-void">
+            <a href={whatsappLink("Hola, me interesa saber más sobre sus servicios.")} target="_blank" rel="noopener noreferrer" className="btn btn-red">
               Escríbenos por WhatsApp
             </a>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </>

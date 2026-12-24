@@ -1,13 +1,15 @@
 import Link from "next/link";
+import { whatsappLink } from "@/lib/whatsapp";
 
 export default function NotFound() {
   return (
-    <section className="flex min-h-[90svh] flex-col justify-center px-6 pt-32 md:px-10">
-      <div className="mx-auto w-full max-w-[1320px]">
-        <p className="font-mono text-sm text-lime">Error 404</p>
-        <h1 className="mt-4 text-6xl font-semibold tracking-[-0.05em] text-snow md:text-8xl">Esta página no existe.</h1>
-        <p className="mt-6 max-w-md text-fog">Pero tu nuevo historial sí puede existir. Volvamos al inicio.</p>
-        <Link href="/" className="mt-10 inline-flex rounded-full bg-lime px-7 py-4 font-semibold text-void">Ir al inicio</Link>
+    <section className="shell flex min-h-[70svh] flex-col justify-center py-20">
+      <p className="text-xl font-bold text-red">Error 404</p>
+      <h1 className="title-xl mt-3">Esta página no existe.</h1>
+      <p className="mt-5 max-w-md text-lg text-muted">Pero tu nuevo historial sí puede existir. Volvamos al inicio.</p>
+      <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+        <Link href="/" className="btn btn-red">Ir al inicio</Link>
+        <a href={whatsappLink("Hola, necesito ayuda con la página web.")} target="_blank" rel="noopener noreferrer" className="btn btn-line">Escribir por WhatsApp</a>
       </div>
     </section>
   );

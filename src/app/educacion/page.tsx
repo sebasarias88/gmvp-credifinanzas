@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { laptopWork } from "@/assets/images";
+import { EducationCards } from "@/components/sections/EducationCards";
 import { PageHero } from "@/components/sections/PageHero";
-import { EducationCards } from "@/components/sections/Blocks";
 
 export const metadata: Metadata = {
   title: "Educación financiera",
@@ -14,13 +14,13 @@ export default function EducationPage() {
     <>
       <PageHero
         image={laptopWork}
-        label="Educación financiera"
-        lines={["Un buen historial", { text: "se construye.", className: "text-electric-gradient" }]}
+        position="40% 60%"
+        title={["Un buen historial se construye."]}
         intro="Consejos prácticos de nuestros asesores para cuidar tu vida crediticia y tomar mejores decisiones."
       />
-      <section className="mx-auto max-w-[1360px] px-6 py-24 md:px-10 md:py-32">
+      <section className="shell pb-18 pt-6 md:pb-28 md:pt-10">
         <EducationCards />
-        <p className="mt-10 text-sm text-steel">Contenido informativo. Para tu caso particular, agenda una asesoría.</p>
+        <p className="mt-12 text-muted">Contenido informativo. Para tu caso particular, agenda una asesoría.</p>
       </section>
     </>
   );
