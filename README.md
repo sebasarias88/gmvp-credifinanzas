@@ -2,18 +2,16 @@
 
 Sitio web de **gmvpcredifinanzas.com**, reconstruido desde cero con el contenido del sitio original.
 
-Concepto visual: **Fintech moderno** — navy, azul de marca, dorado GMVP y menta (Sora + Plus Jakarta Sans).
+Concepto visual: **blanco con rojo de marca**. El rojo manda, el dorado solo aparece como acento (la meta del medidor y los checks). Tipografía: Albert Sans.
 
 ## Lo que incluye
 
-- Hero con **medidor de puntaje animado** (rojo → menta) y tarjetas de vidrio flotantes
-- **Historia 2015 con reporte crediticio que pasa de rojo a verde** mientras la sección está fijada (scrub)
-- Servicios en bento con tilt
-- Pasos con línea que se dibuja con el scroll
+- Portada con el **medidor de puntaje** que se dibuja alrededor de la foto
 - **Autodiagnóstico de 3 preguntas** que recomienda un servicio y envía las respuestas por WhatsApp
-- Nueva sección **Educación financiera** (reemplaza la página Noticias vacía)
-- Política de cobranza 30/60/90 como línea de tiempo
-- Botón de WhatsApp con mensaje contextual, transiciones de página
+- **Reporte crediticio** que pasa de tachado a resuelto y **gráfica de puntaje** animada
+- Pasos conectados por una línea que se dibuja al llegar a la sección
+- Educación financiera y política de cobranza 30/60/90
+- Botón de WhatsApp con mensaje contextual
 
 **Páginas:** `/` · `/nuestra-compania` · `/servicios` · `/educacion` · `/politicas` · `/contacto` · `/privacidad`
 
@@ -21,8 +19,9 @@ Concepto visual: **Fintech moderno** — navy, azul de marca, dorado GMVP y ment
 
 - **Next.js 16** (App Router, Turbopack) + **React 19** + **TypeScript**
 - **Tailwind CSS 4** (tokens de diseño en `src/app/globals.css`, bloque `@theme`)
-- **GSAP + ScrollTrigger** (secciones fijadas, scroll horizontal, scrub), **Lenis** (smooth scroll) y **Motion** (Framer Motion) para microinteracciones
-- Fuentes autoalojadas con **Fontsource** (sin dependencia de Google Fonts)
+- Animaciones de entrada y gráficas en **CSS puro**, activadas por un solo `IntersectionObserver` (`data-reveal` → `data-in`)
+- **Motion** (con `LazyMotion`) solo donde hay interacción: menú, autodiagnóstico y formulario
+- Fuente autoalojada con `next/font/local` (un archivo variable de 32 KB)
 - `lucide-react` para iconos
 
 ## Arrancar
@@ -40,13 +39,11 @@ yarn lint
 src/
   app/                  rutas (App Router), metadata, sitemap, robots, OG image, api/
   components/
-    core/               animación y UI reutilizable (SmoothScroll, SplitHeading, ScrubText,
-                        Reveal, Counter, Magnetic, TiltCard, Marquee, Cursor, Accordion,
-                        ContactForm, WhatsAppButton…)
-    layout/             Header, Footer, Logo, Preloader
-    sections/           secciones de cada página
+    core/               MotionProvider, RevealObserver, ContactForm, WhatsAppButton
+    layout/             Header, Footer, Logo
+    sections/           Dial, CreditQuiz, ReportCard, ScoreChart, Steps, Services…
   content/              ⭐ TODOS los textos y datos del sitio (editar aquí)
-  lib/                  utilidades (cn, gsap, intro, useMediaQuery)
+  lib/                  utilidades (cn, whatsapp, style, motion-features)
 ```
 
 ## Formulario de contacto
@@ -70,9 +67,8 @@ Si no están configuradas, el formulario abre WhatsApp con el mensaje prellenado
 
 ## Accesibilidad y rendimiento
 
-- Respeta `prefers-reduced-motion` (desactiva smooth scroll, cursor, preloader y animaciones pesadas).
-- Cursor personalizado solo en dispositivos con mouse.
-- Enlace “Saltar al contenido”, foco visible, roles ARIA en tabs/acordeones.
+- Respeta `prefers-reduced-motion` (todo aparece en su estado final, sin movimiento).
+- Enlace “Saltar al contenido”, foco visible, menú y diagnóstico usables con teclado.
 - SEO: metadata por página, Open Graph generado, JSON-LD, `sitemap.xml` y `robots.txt`.
 
 ## Pendientes con el cliente
