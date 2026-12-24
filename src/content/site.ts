@@ -56,8 +56,7 @@ export const story = {
 
 export const about = {
   who: [
-    "Somos una compañía de asesoramiento financiero para personas naturales y jurídicas que necesitan asesoría o financiamiento para adquirir productos financieros: asesoría sobre reportes en las centrales de riesgo, cómo mejorar su score o puntaje y un perfilamiento de su historial crediticio.",
-    "Colocamos créditos entre las personas que adquieren nuestras asesorías: cómo empezar para obtener su primer crédito, o cómo volver a tener vida crediticia si por alguna razón quedó mal reportado y no pudo volver a obtener crédito.",
+    "Somos una compañía de asesoramiento financiero para personas naturales y jurídicas que necesitan asesoría sobre reportes en las centrales de riesgo, cómo mejorar su score o puntaje y un perfilamiento de su historial crediticio.",
   ],
   mission:
     "Ser una compañía de asesoramiento financiero para personas que estén iniciando su vida crediticia, o que deseen reiniciar o mejorar su historial crediticio, a través de soluciones de fácil acceso.",
@@ -67,7 +66,7 @@ export const about = {
   values: [
     {
       title: "Actitud de equipo",
-      text: "Un equipo idóneo y altamente calificado, con experiencia en el sector financiero: asesores financieros y abogados con amplio conocimiento en la Ley de Habeas Data (Ley 1266 de 2008), la ley de borrón y cuenta nueva y el sector financiero en general.",
+      text: "Un equipo idóneo y altamente calificado, con experiencia en el sector financiero: asesores financieros y abogados con amplio conocimiento en la Ley de Habeas Data (Ley 1266 de 2008), la ley de borrón y cuenta nueva (Ley 2157 de 2021) y el sector financiero en general.",
     },
     {
       title: "Pasión por el cliente",
