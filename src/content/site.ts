@@ -109,7 +109,7 @@ export const services = [
   {
     slug: "compra-de-cartera",
     title: "Compra de cartera castigada",
-    kicker: "Para entidades",
+    kicker: "Para personas naturales",
     text: "Compramos cartera castigada de entidades del sector financiero, cooperativo, real y de telecomunicaciones, analizada por nuestro departamento de riesgos crediticios para determinar su viabilidad y posterior saneamiento.",
     bullets: ["Sector financiero y cooperativo", "Sector real", "Telecomunicaciones"],
   },
