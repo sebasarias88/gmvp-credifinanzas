@@ -110,7 +110,7 @@ export const services = [
     slug: "compra-de-cartera",
     title: "Compra de cartera castigada",
     kicker: "Para personas naturales",
-    text: "Compramos cartera castigada de entidades del sector financiero, cooperativo, real y de telecomunicaciones, analizada por nuestro departamento de riesgos crediticios para determinar su viabilidad y posterior saneamiento.",
+    text: "Compramos cartera castigada de personas naturales en el sector financiero, cooperativo, real y de telecomunicaciones, analizada por nuestro departamento de riesgos crediticios para determinar su viabilidad y posterior saneamiento.",
     bullets: ["Sector financiero y cooperativo", "Sector real", "Telecomunicaciones"],
   },
 ] as const;
@@ -174,7 +174,7 @@ export const quiz = [
       { label: "Nunca he tenido un crédito", score: { asesoria: 2 } },
       { label: "Estoy reportado(a) negativamente", score: { asesoria: 2 } },
       { label: "Tengo deudas en mora", score: { negociacion: 3 } },
-      { label: "Represento a una entidad con cartera castigada", score: { cartera: 3 } },
+      { label: "Tengo cartera castigada", score: { cartera: 3 } },
     ],
   },
   {
